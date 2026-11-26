@@ -1,0 +1,40 @@
+﻿@model List<Customer>
+
+@{
+    ViewData["Title"] = "Customer List";
+}
+
+<h1>Customer List</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Customer ID</th>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>Email</th>
+            <th>Phone Number</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var obj in Model)
+        {
+            <tr>
+                <td>@obj.CustomerID</td>
+                <td>@obj.FirstName</td>
+                <td>@obj.LastName</td>
+                <td>@obj.Email</td>
+                <td>@obj.PhoneNumber</td>
+                <td>
+                    <a asp-action="Edit" asp-route-customerId="@obj.CustomerID" class="btn btn-primary">Edit</a>
+                    <a asp-action="Delete" asp-route-customerId="@obj.CustomerID" class="btn btn-danger">Delete</a>
+                    <a asp-action="Details" asp-route-customerId="@obj.CustomerID" class="btn btn-danger">Details</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-action="Create" class="btn btn-success">Create New Customer</a>
+<a asp-action="Index" class="btn btn-Danger">Back to List</a>

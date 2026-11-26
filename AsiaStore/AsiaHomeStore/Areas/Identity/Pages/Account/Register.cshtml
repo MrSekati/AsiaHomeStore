@@ -1,0 +1,279 @@
+﻿@page
+@model RegisterModel
+
+
+<h1>@ViewData["Title"]</h1>
+ 
+        <form id="registerForm" asp-route-returnUrl="@Model.ReturnUrl" method="post">
+            
+            <hr/>
+            <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+                <section class="h-100 h-custom gradient-custom-2">
+                    <div class="container py-5 h-100">
+                        <div class="row d-flex justify-content-center align-items-center h-100">
+                            <div class="col-12">
+                                <div class="card card-registration card-registration-2" style="border-radius: 15px;">
+                                    <div class="card-body p-0">
+                                        <div class="row g-0">
+                                            <div class="col-lg-6">
+                                                <div class="p-5">
+                                        <h3 class="fw-normal mb-5" style="color: #4835d4; background-color:darkgray;">General Infomation</h3>
+
+                                                    <div class="mb-4 pb-2">
+                                                        <select data-mdb-select-init>
+                                                            <option value="1">Title</option>
+                                                            <option value="2">Mr</option>
+                                                            <option value="3">Mrs</option>
+                                                            <option value="4"></option>
+                                                        </select>
+                                                    </div>
+
+                                                    <div class="row">
+                                                        <div class="col-md-6 mb-4 pb-2">
+                                                            <div class="form-floating mb-3">
+                                                                <input asp-for="Input.Name" class="form-control" autocomplete="username" aria-required="true"  />
+                                                                <label asp-for="Input.Name">First Name</label>
+                                                                <span asp-validation-for="Input.Name" class="text-danger"></span>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-6 mb-4 pb-2">
+                                                            <div data-mdb-input-init class="form-outline">
+                                                                <input asp-for="Input.LastName" class="form-control" autocomplete="LastName" aria-required="true"  />
+                                                                <label asp-for="Input.LastName">Last Name</label>
+                                                                <span asp-validation-for="Input.LastName" class="text-danger"></span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                         <div class="col-md-6 mb-4 pb-2">
+                                                            <div data-mdb-input-init class="form-outline">
+                                                                  <input asp-for="Input.IDNumber" class="form-control" autocomplete="IDNumber" aria-required="true"  />
+                                                                  <label asp-for="Input.IDNumber">ID Number</label>
+                                                                  <span asp-validation-for="Input.IDNumber" class="text-danger"></span>
+                                                            </div>
+                                                         </div>
+                                                    <div class="mb-4 pb-2">
+                                                        <select asp-for="Input.Role" asp-items="@Model.Input.RoleList" class="form-select">
+                                                            <option disabled selected>--Select Role--</option>
+                                                        </select>
+                                                    </div>
+
+                                                    
+
+                                                    <div class="row">
+                                                        
+                                                        
+                                                    </div>
+
+                                                </div>
+                                               
+                                            </div>
+                                            <div class="col-lg-6 bg-indigo text-black ">
+                                                <div class="p-5">
+                                                    <h3 class="fw-normal mb-5">Contact Details</h3>
+
+                                                    <div class="mb-4 pb-2">
+                                                        <div data-mdb-input-init class="form-outline form-white">
+                                                            <input asp-for="Input.StreetAddress" class="form-control" autocomplete="StreetAddress" aria-required="true" placeholder="StreetAddress" />
+                                                            <label asp-for="Input.StreetAddress">Street Address</label>
+                                                            <span asp-validation-for="Input.StreetAddress" class="text-danger"></span>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="mb-4 pb-2">
+                                                        <div data-mdb-input-init class="form-outline form-white">
+                                                            <input type="text" id="form3Examplea3" class="form-control form-control-lg" />
+                                                            <label class="form-label" for="form3Examplea3">Additional Information</label>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="row">
+                                                        <div class="col-md-5 mb-4 pb-2">
+
+                                                            <div data-mdb-input-init class="form-outline form-white">
+                                                                <input asp-for="Input.PostalCode" class="form-control" autocomplete="PostalCode" aria-required="true" placeholder="postalCode" />
+                                                                <label asp-for="Input.PostalCode">Postal Code</label>
+                                                                <span asp-validation-for="Input.PostalCode" class="text-danger"></span>
+                                                            </div>
+
+                                                        </div>
+                                                        <div class="col-md-7 mb-4 pb-2">
+
+                                                            <div data-mdb-input-init class="form-outline form-white">
+                                                                <input asp-for="Input.City" class="form-control" autocomplete="City" aria-required="true" placeholder="City" />
+                                                                <label asp-for="Input.City">City</label>
+                                                                <span asp-validation-for="Input.City" class="text-danger"></span>
+                                                            </div>
+
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="mb-4 pb-2">
+                                                        <div data-mdb-input-init class="form-outline form-white">
+                                                            <input asp-for="Input.Province" class="form-control" autocomplete="Province" aria-required="true" placeholder="Province" />
+                                                            <label asp-for="Input.Province">Province</label>
+                                                            <span asp-validation-for="Input.Province" class="text-danger"></span>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="row">
+                                                        
+                                                        <div class="col-md-7 mb-4 pb-2">
+
+                                                            <div data-mdb-input-init class="form-outline form-white">
+                                                                <input asp-for="Input.PhoneNumber" class="form-control" autocomplete="PhoneNumber" aria-required="true" placeholder="+27 123456789" />
+                                                                <label asp-for="Input.PhoneNumber">Phone Number</label>
+                                                                <span asp-validation-for="Input.PhoneNumber" class="text-danger"></span>
+                                                            </div>
+
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="mb-4">
+                                                        <div data-mdb-input-init class="form-outline form-white">
+                                                            <input asp-for="Input.Email" class="form-control" autocomplete="Email" aria-required="true" placeholder="name@example.com" />
+                                                            <label asp-for="Input.Email">Email</label>
+                                                            <span asp-validation-for="Input.Email" class="text-danger"></span>
+                                                        </div>
+                                                    </div>
+                                                    <div data-mdb-input-init class="form-outline form-white">
+                                                        <input asp-for="Input.Password" class="form-control" autocomplete="new-password" aria-required="true" placeholder="password" />
+                                                        <label asp-for="Input.Password">Password</label>
+                                                        <span asp-validation-for="Input.Password" class="text-danger"></span>
+                                                    </div>
+                                                    <div data-mdb-input-init class="form-outline form-white">
+                                                        <input asp-for="Input.ConfirmPassword" class="form-control" autocomplete="new-password" aria-required="true" placeholder="password" />
+                                                        <label asp-for="Input.ConfirmPassword">Confirm Password</label>
+                                                        <span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span>
+                                                    </div>
+
+                                                    <div class="form-check d-flex justify-content-start mb-4 pb-3">
+                                                        <input class="form-check-input me-3" type="checkbox" value="" id="form2Example3c" />
+                                                        <label class="form-check-label text-white" for="form2Example3">
+                                                            I do accept the <a href="#!" class="text-white"><u>Terms and Conditions</u></a> of your
+                                                            site.
+                                                        </label>
+                                                    </div>
+                                                    <button id="registerSubmit" type="submit" class="w-100 btn btn-lg btn-primary">Register</button>
+                                                    <section>
+                                                        <h3>Use another service to register.</h3>
+                                                        <hr />
+                                                        @{
+                                                            if ((Model.ExternalLogins?.Count ?? 0) == 0)
+                                                            {
+                                                                <div>
+                                                                    <p>
+                                                                        There are no external authentication services configured. See this <a href="https://go.microsoft.com/fwlink/?LinkID=532715">
+                                                                            article
+                                                                            about setting up this ASP.NET application to support logging in via external services
+                                                                        </a>.
+                                                                    </p>
+                                                                </div>
+                                                            }
+                                                            else
+                                                            {
+                                                                <form id="external-account" asp-page="./ExternalLogin" asp-route-returnUrl="@Model.ReturnUrl" method="post" class="form-horizontal">
+                                                                    <div>
+                                                                        <p>
+                                                                            @foreach (var provider in Model.ExternalLogins!)
+                                                                            {
+                                                                                <button t="submit" class="btn btn-primary" name="provider" value="@provider.Name" title="Log in using your @provider.DisplayName account">@provider.DisplayName</button>
+                                                                            }
+                                                                        </p>
+                                                                    </div>
+                                                                </form>
+                                                            }
+                                                            
+                                                        }
+                                                    </section>
+
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                               <a asp-controller="Home" asp-action="Index" class="btn btn-danger form-control">
+                                 Back to home
+                                 </a>
+                             </div>
+                        </div>
+                    </div>
+                </section>
+            
+        </form>
+  
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+
+@*
+           
+            
+            <div class="form-floating mb-3">
+                
+           
+            <div class="form-floating mb-3">
+                 <input asp-for="Input.DateOfBirth" class="form-control" autocomplete="DateOfBirth" aria-required="true" placeholder="name@example.com" />
+                 <label asp-for="Input.DateOfBirth">Date Of Birth</label>
+                 <span asp-validation-for="Input.DateOfBirth" class="text-danger"></span>
+            </div>
+            
+            <div class="form-floating mb-3">
+                
+            <div class="form-floating mb-3">
+                
+            <div class="form-floating mb-3">
+               
+            <div class="form-floating mb-3">
+                
+            <div class="form-floating mb-3">
+               
+
+            <div class="form-floating mb-3">
+               
+
+            
+            <div class="form-floating mb-3">
+             
+
+            
+            
+     
+        <section>
+            <h3>Use another service to register.</h3>
+            <hr />
+            @{
+                if ((Model.ExternalLogins?.Count ?? 0) == 0)
+                {
+                    <div>
+                        <p>
+                            There are no external authentication services configured. See this <a href="https://go.microsoft.com/fwlink/?LinkID=532715">article
+                            about setting up this ASP.NET application to support logging in via external services</a>.
+                        </p>
+                    </div>
+                }
+                else
+                {
+                    <form id="external-account" asp-page="./ExternalLogin" asp-route-returnUrl="@Model.ReturnUrl" method="post" class="form-horizontal">
+                        <div>
+                            <p>
+                                @foreach (var provider in Model.ExternalLogins!)
+                                {
+                                    <button t="submit" class="btn btn-primary" name="provider" value="@provider.Name" title="Log in using your @provider.DisplayName account">@provider.DisplayName</button>
+                                }
+                            </p>
+                        </div>
+                    </form>
+                }
+            }
+        </section>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+} *@

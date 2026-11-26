@@ -1,0 +1,93 @@
+﻿@model List<FridgeType>
+
+
+<div class="card shadow border-0 mt-4">
+    <div class="card-header bg-secondary bg-gradient ml-0 py-3">
+        <div class="row">
+            <div class="col-12 text-end">
+                <!-- Button to navigate to the 'Create' action in the FridgeTypeController -->
+                <a asp-controller="FridgeType" asp-action="Create" class="btn btn-primary">
+                    <i class="bi bi-plus-circle"></i> Create New Fridge Type
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Main content area to display the list of Fridge Types -->
+<div class="card-body p-4">
+
+    @if (Model.Any())
+    {
+        <!-- Table to display fridge types if the model contains any data -->
+        <table class="table table-bordered table-striped">
+            <thead>
+                <tr>
+                    <!-- Column headers for the table -->
+                    <th>FridgeTypeID</th>
+                    <th>Fridge Brand</th>
+                    <th>Fridge Serial Number</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Loop through each fridge type in the model to display its details -->
+                @foreach (var obj in Model)
+                {
+                    <tr>
+                        <td>
+                            @obj.FridgeTypeID
+                        </td>
+                        <!-- Display Fridge Brand -->
+                        <td>@obj.FridgeBrand</td>
+                        <!-- Display Fridge Serial Number -->
+                        <td>@obj.FridgeSerialNumber</td>
+                        <!-- Display Fridge Status -->
+                        <td>@obj.Status</td>
+                        <td>
+                            <!-- Group action buttons (Edit and Delete) together -->
+                            <div class="btn-group" role="group">
+                                <!-- Edit Button: Navigate to the Edit action in FridgeTypeController -->
+                                <a asp-controller="FridgeType" asp-action="Edit" asp-route-fridgeTypeId="@obj.FridgeTypeID" class="btn btn-primary mx-2" aria-label="Edit">
+                                    <i class="bi bi-pencil-square"></i> Edit
+                                </a>
+                                <!-- Delete Button: Navigate to the Delete action in FridgeTypeController -->
+                                <a asp-controller="FridgeType" asp-action="Delete" asp-route-fridgeTypeId="@obj.FridgeTypeID" class="btn btn-danger mx-2" aria-label="Delete">
+                                    <i class="bi bi-trash-fill"></i> Delete
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+
+
+                    <!-- Modal for delete confirmation -->
+                    <div class="modal fade" id="confirmDeleteModal-@obj.FridgeTypeID" tabindex="-1" aria-labelledby="confirmDeleteModalLabel" aria-hidden="true">
+                        <div class="modal-dialog modal-dialog-centered">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="confirmDeleteModalLabel">Confirm Deletion</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body">
+                                    Are you sure you want to delete this fridgetype? This action cannot be undone.
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                    <button type="button" class="btn btn-danger" onclick="submitDeleteForm('@obj.FridgeTypeID')">Delete</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <!-- if there are no fridge types -->
+        <div class="alert alert-info" role="alert">
+            No fridge types found.
+        </div>
+    }
+</div>

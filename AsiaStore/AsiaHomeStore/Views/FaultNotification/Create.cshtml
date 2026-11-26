@@ -1,0 +1,62 @@
+﻿@model Asia.Models.FaultNotification
+
+<!-- Card for the header section -->
+<div class="card shadow border-0 mt-4">
+    <div class="card-header bg-secondary bg-gradient py-3">
+        <div class="row">
+            <div class="col-12 text-center">
+                <h2 class="text-white py-2">Create FaultNotification</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Card body for the form -->
+<div class="card-body p-4">
+    <form method="post">
+        <!-- Display validation errors at the top of the form -->
+        <div asp-validation-summary="All" class="text-danger"></div>
+
+        <!-- FaultReportID input field -->
+        <div class="form-floating mb-3">
+            <input asp-for="FaultReportID" class="form-control border-0 shadow" id="FaultReportID" />
+            <label asp-for="FaultReportID" class="form-label">Fault Report ID</label>
+            <span asp-validation-for="FaultReportID" class="text-danger"></span>
+        </div>
+
+        <!-- NotificationMessage input field -->
+        <div class="form-floating mb-3">
+            <textarea asp-for="NotificationMessage" class="form-control border-0 shadow" id="NotificationMessage"></textarea>
+            <label asp-for="NotificationMessage" class="form-label">Notification Message</label>
+            <span asp-validation-for="NotificationMessage" class="text-danger"></span>
+        </div>
+
+        <!-- DateSent input field -->
+        <div class="form-floating mb-3">
+            <input asp-for="DateSent" class="form-control border-0 shadow" id="DateSent" />
+            <label asp-for="DateSent" class="form-label">Date Sent</label>
+            <span asp-validation-for="DateSent" class="text-danger"></span>
+        </div>
+
+        <!-- NotificationType input field -->
+        <div class="form-floating mb-3">
+            <input asp-for="NotificationType" class="form-control border-0 shadow" id="NotificationType" />
+            <label asp-for="NotificationType" class="form-label">Notification Type</label>
+            <span asp-validation-for="NotificationType" class="text-danger"></span>
+        </div>
+
+        <!-- Buttons for submission and navigation -->
+        <div class="row">
+            <div class="col-6">
+                <a asp-controller="FaultNotification" asp-action="Index" class="btn btn-outline-secondary border form-control">
+                    Back to list
+                </a>
+            </div>
+            <div class="col-6 text-end">
+                <button type="submit" class="btn btn-success form-control">
+                    Create
+                </button>
+            </div>
+        </div>
+    </form>
+</div>

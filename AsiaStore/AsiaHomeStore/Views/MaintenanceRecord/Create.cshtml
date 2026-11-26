@@ -1,0 +1,80 @@
+﻿@model MaintenanceRecord
+
+<!-- Card for the header section -->
+<div class="card shadow border-0 mt-4">
+    <div class="card-header bg-secondary bg-gradient py-3">
+        <div class="row">
+            <div class="col-12 text-center">
+                <h2 class="text-white py-2">Create MaintenanceRecord</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Card body for the form -->
+<div class="card-body p-4">
+    <form method="post">
+        <!-- Display validation errors at the top of the form -->
+        <div asp-validation-summary="All" class="text-danger"></div>
+
+        <!-- MaintenanceRecord Model input field -->
+        <div class="form-floating mb-3">
+            <input asp-for="FridgeID" class="form-control border-0 shadow" id="FridgeID />
+            <label asp-for="FridgeID" class="form-label">FridgeID</label>
+            <span asp-validation-for="FridgeID" class="text-danger"></span>
+        </div>
+
+        <!-- MaintenanceRecord Description input field -->
+       
+        <!-- MaintenanceRecord Capacity input field -->
+        <div class="form-floating mb-3">
+            <input asp-for="MaintenanceDate" class="form-control border-0 shadow" id="MaintenanceDate" />
+            <label asp-for="MaintenanceDate" class="form-label">MaintenanceDatey</label>
+            <span asp-validation-for="MaintenanceDate" class="text-danger"></span>
+        </div>
+
+        <!-- Price input field -->
+        <div class="form-floating mb-3">
+            <input asp-for="MaintenanceType" class="form-control border-0 shadow" id="MaintenanceType" />
+            <label asp-for="MaintenanceType" class="form-label">MaintenanceType</label>
+            <span asp-validation-for="MaintenanceType" class="text-danger"></span>
+        </div>
+
+        <!-- MaintenanceRecord Status input field -->
+        <div class="form-floating mb-3">
+            <input asp-for="Notes" class="form-control border-0 shadow" id="Notes" />
+            <label asp-for="Notes" class="form-label">Notess</label>
+            <span asp-validation-for="Notes" class="text-danger"></span>
+        </div>
+
+      
+         <div class="form-floating mb-3">
+            <input asp-for="Fridge" class="form-contro>l border-0 shadow" id="Fridge" />
+            <label asp-for="Fridge" class="form-label">Fridge</label>
+
+            <span asp-validation-for="Fridge" class="text-danger"></span>
+        </div>
+
+        <div class="form-floating mb-3">
+            <input asp-for="Technician" class="form-control border-0 shadow" id="Technician" />
+            <label asp-for="Technician" class="form-label">TechnicianL</label>
+            <span asp-validation-for="Technician" class="text-danger"></span>
+        </div>
+
+        
+
+        <!-- Buttons for submission and navigation -->
+        <div class="row">
+            <div class="col-6">
+                <a asp-controller="MaintenanceRecord" asp-action="Index" class="btn btn-outline-secondary border form-control">
+                    Back to list
+                </a>
+            </div>
+            <div class="col-6 text-end">
+                <button type="submit" class="btn btn-success form-control">
+                    Create
+                </button>
+            </div>
+        </div>
+    </form>
+</div>

@@ -1,0 +1,212 @@
+﻿<body class="hold-transition sidebar-mini layout-fixed">
+    <div class="wrapper">
+        <!-- MAIN SIDEBAR CONTAINER -->
+        <aside class="main-sidebar sidebar-dark-primary elevation-4">
+            <!-- BRAND LOGO -->
+            <a href="#" class="brand-link">
+                <span class="brand-text font-weight-light">Fridge Maintenance</span>
+            </a>
+
+            <!-- SIDEBAR -->
+            <div class="sidebar">
+                <!-- USER PANEL -->
+                <div class="user-panel mt-3 pb-3 mb-3 d-flex">
+                    <div class="image">
+                        <img src="~/js/photos/img-20240831-wa0012.jpg" class="img-circle elevation-2" alt="User Image">
+                    </div>
+                    <div class="info">
+                        <a href="#" class="d-block">Technician: Abulele Mto</a>
+                    </div>
+                </div>
+
+                <!-- SIDEBAR MENU -->
+                <nav class="mt-2">
+                    <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
+                        <!-- DASHBOARD LINK -->
+                        <li class="nav-item">
+                            <a href="#" class="nav-link active">
+                                <i class="nav-icon fas fa-tachometer-alt"></i>
+                                <p>Dashboard</p>
+                            </a>
+                        </li>
+
+                        <!-- WORK ORDER MANAGEMENT -->
+                        <li class="nav-item has-treeview">
+                            <a href="#" class="nav-link">
+                                <i class="nav-icon fas fa-tools"></i>
+                                <p>Work Orders<i class="fas fa-angle-left right"></i></p>
+                            </a>
+                            <ul class="nav nav-treeview">
+                                <li class="nav-item">
+                                    <a asp-controller="FridgeMaintenanceRequest" asp-action="Index" class="nav-link">
+                                        <p>Create New Fridge Maintenance Request</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a asp-controller="WorkOrder" asp-action="Index" class="nav-link">
+                                        <p>Assigned Work Orders</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a asp-controller="WorkOrder" asp-action="History" class="nav-link">
+                                        <p>Work Order History</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a asp-controller="FaultReport" asp-action="Create" class="nav-link">
+                                        <p>Report a Fault</p>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+
+                        <!-- SCHEDULING MAINTENANCE -->
+                        <li class="nav-item has-treeview">
+                            <a href="#" class="nav-link">
+                                <i class="nav-icon fas fa-calendar-alt"></i>
+                                <p>Maintenance Scheduling<i class="fas fa-angle-left right"></i></p>
+                            </a>
+                            <ul class="nav nav-treeview">
+                                <li class="nav-item">
+                                    <a asp-controller="MaintenanceTechnician" asp-action="MaintenanceSchedule" class="nav-link">
+                                        <p>Schedule Maintenance Visit</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a asp-controller="Maintenance" asp-action="UpcomingVisits" class="nav-link">
+                                        <p>View Upcoming Visits</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a asp-controller="ServiceHistory" asp-action="ServiceHistory" class="nav-link">
+                                        <p>Fridge Service History</p>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+
+                        <!-- ASSET MANAGEMENT -->
+                        <li class="nav-item has-treeview">
+                            <a href="#" class="nav-link">
+                                <i class="nav-icon fas fa-warehouse"></i>
+                                <p>Asset Management<i class="fas fa-angle-left right"></i></p>
+                            </a>
+                            <ul class="nav nav-treeview">
+                                <li class="nav-item">
+                                    <a asp-controller="Asset" asp-action="Assign" class="nav-link">
+                                        <p>Assign Fridge to Technician</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a asp-controller="Asset" asp-action="Index" class="nav-link">
+                                        <p>Fridge Asset Details</p>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+
+                        <!-- CUSTOMER ACCESS -->
+                        <li class="nav-item has-treeview">
+                            <a href="#" class="nav-link">
+                                <i class="nav-icon fas fa-users"></i>
+                                <p>Customer Access<i class="fas fa-angle-left right"></i></p>
+                            </a>
+                            <ul class="nav nav-treeview">
+                                <li class="nav-item">
+                                    <a asp-controller="Customer" asp-action="FridgeHistory" class="nav-link">
+                                        <p>Fridge History</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a asp-controller="Customer" asp-action="UpcomingMaintenance" class="nav-link">
+                                        <p>View Upcoming Maintenance</p>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+
+                        <!-- REPORTS -->
+                        <li class="nav-item has-treeview">
+                            <a href="#" class="nav-link">
+                                <i class="nav-icon fas fa-chart-bar"></i>
+                                <p>Reports<i class="fas fa-angle-left right"></i></p>
+                            </a>
+                            <ul class="nav nav-treeview">
+                                <li class="nav-item">
+                                    <a asp-controller="Reports" asp-action="WorkOrderPerformance" class="nav-link">
+                                        <p>Work Order Performance</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a asp-controller="Reports" asp-action="AssetLifecycle" class="nav-link">
+                                        <p>Asset Lifecycle Report</p>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </nav>
+                <!-- /.SIDEBAR MENU -->
+            </div>
+            <!-- /.SIDEBAR -->
+        </aside>
+
+        <!-- CONTENT WRAPPER -->
+        <div class="content-wrapper">
+            <!-- MAIN CONTENT SECTION -->
+            <section class="content">
+                <div class="container-fluid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Fridge Maintenance Overview</h3>
+                        </div>
+                        <div class="card-body">
+
+                            <!-- BACK BUTTON (NAVIGATES TO DASHBOARD) -->
+                            <a href="@Url.Action("Index", "Dashboard")" class="btn btn-primary mb-3">Back to Dashboard</a>
+
+                            <!-- TABLE DISPLAYING FRIDGE MAINTENANCE TASKS -->
+                            <table class="table table-bordered table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Maintenance Technician ID</th>
+                                        <th>Name</th>
+                                        <th>Contact Number</th>
+                                        <th>Date Hired</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var technician in Model)
+                                    {
+                                        <tr>
+                                            <td>@technician.MaintenanceTechnicianID</td>
+                                            <td>@technician.Name</td>
+                                            <td>@technician.ContactNumber</td>
+                                            <td>@technician.DateHired.ToString("yyyy-MM-dd")</td>
+                                            <td>@technician.Status</td>
+                                            <td>
+                                                <a asp-action="ServiceHistory" asp-route-id="@technician.MaintenanceTechnicianID" class="btn btn-info btn-sm">View History</a>
+                                                <a asp-action="ScheduleMaintenance" asp-route-id="@technician.MaintenanceTechnicianID" class="btn btn-warning btn-sm">Schedule Maintenance</a>
+                                                <a asp-action="ReportFault" asp-route-id="@technician.MaintenanceTechnicianID" class="btn btn-danger btn-sm">Report Fault</a>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+        <!-- /.CONTENT WRAPPER -->
+    </div>
+    <!-- ./WRAPPER -->
+    <!-- jQuery -->
+    <script src="~/plugins/jquery/jquery.min.js"></script>
+    <!-- Bootstrap 4 -->
+    <script src="~/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <!-- AdminLTE -->
+    <script src="~/dist/js/adminlte.min.js"></script>
+</body>

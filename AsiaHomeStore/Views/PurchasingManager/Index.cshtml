@@ -1,0 +1,200 @@
+﻿@model List<PurchasingManager>
+
+<!-- SUCCESS MESSAGE IF PRESENT IN TempData -->
+@if (TempData["success"] != null)
+{
+    <div class="alert alert-success">
+        <h4>@TempData["success"]</h4>
+    </div>
+}
+
+<body class="hold-transition sidebar-mini layout-fixed">
+    <div class="wrapper">
+
+        <!-- MAIN SIDEBAR CONTAINER -->
+        <aside class="main-sidebar sidebar-dark-primary elevation-4">
+
+            <!-- BRAND LOGO -->
+            <a href="#" class="brand-link">
+                <span class="brand-text font-weight-light">Purchasing Manager</span>
+            </a>
+
+            <!-- SIDEBAR -->
+            <div class="sidebar">
+
+                <!-- USER PANEL -->
+                <div class="user-panel mt-3 pb-3 mb-3 d-flex">
+                    <div class="image">
+                        <img src="~/js/photos/img-20240831-wa0012.jpg" class="img-circle elevation-2" alt="User Image">
+                    </div>
+                    <div class="info">
+                        <a href="#" class="d-block">Sinethemba Nzimela</a>
+                    </div>
+                </div>
+
+                <!-- SIDEBAR MENU -->
+                <nav class="mt-2">
+                    <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
+
+                        <!-- DASHBOARD LINK -->
+                        <li class="nav-item">
+                            <a href="#" class="nav-link active">
+                                <i class="nav-icon fas fa-tachometer-alt"></i>
+                                <p>Dashboard</p>
+                            </a>
+                        </li>
+
+                        <!-- PROCUREMENT SECTION -->
+                        <li class="nav-item">
+                            <a href="#" class="nav-link">
+                                <i class="nav-icon fas fa-shopping-cart"></i>
+                                <p>Procurement<i class="fas fa-angle-left right"></i></p>
+                            </a>
+                            <ul class="nav nav-treeview">
+                                <li class="nav-item">
+                                    <a asp-controller="RequestForQuotation" asp-action="Index" class="nav-link">
+                                        <p>Create/Process  (RFQ)</p>
+                                    </a>
+                                </li>
+                                @*  <li class="nav-item">
+                                <a asp-controller="RequestForQuotation" asp-action="Index" class="nav-link">
+                                <p>Process RFQ</p>
+                                </a>
+                                </li> *@
+                                <li class="nav-item">
+                                    <a asp-controller="Quotation" asp-action="Index" class="nav-link">
+                                        <p>Process Quotation</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a asp-controller="PurchaseRequest" asp-action="Edit" class="nav-link">
+                                        <p>PR Awaiting Approval</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a asp-controller="PurchaseOrder" asp-action="Index" class=" nav-link"></a>
+                                    <p>Process Approved PR</p>
+
+                                </li>
+                                <li class="nav-item">
+                                    <a asp-controller="DeliveryNote" asp-action="Index" class=" nav-link">
+                                        <p>Process Delivery Note</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a asp-controller="OrderedItem" asp-action="Index" class=" nav-link">
+                                        <p>Outstanding Items</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="dropdown-item" asp-controller="RQFItem" asp-action="Index" class="nav-link">
+                                        <p>RFQ Status Report</p>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+
+                        <!-- SUPPLIER MANAGEMENT -->
+                        <li class="nav-item">
+                            <a href="#" class="nav-link">
+                                <i class="nav-icon fas fa-industry"></i>
+                                <p>Suppliers<i class="right fas fa-angle-left"></i></p>
+                            </a>
+                            <ul class="nav nav-treeview">
+                                <li class="nav-item">
+                                    <a asp-controller="Supplier" asp-action="Index" class="nav-link">
+                                        <p>Manage Suppliers</p>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+
+                        <!-- ADDITIONAL PAGES -->
+                        <li class="nav-item">
+                            <a href="#" class="nav-link">
+                                <i class="nav-icon fas fa-book"></i>
+                                <p>Pages<i class="fas fa-angle-left right"></i></p>
+                            </a>
+                            <ul class="nav nav-treeview">
+                                <li class="nav-item">
+                                    <a href="pages/examples/invoice.html" class="nav-link">
+                                        <i class="far fa-circle nav-icon"></i>
+                                        <p>Invoice</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="pages/examples/profile.html" class="nav-link">
+                                        <i class="far fa-circle nav-icon"></i>
+                                        <p>Profile</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="pages/examples/faq.html" class="nav-link">
+                                        <i class="far fa-circle nav-icon"></i>
+                                        <p>FAQ</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="pages/examples/contact-us.html" class="nav-link">
+                                        <i class="far fa-circle nav-icon"></i>
+                                        <p>Contact Us</p>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </nav>
+                <!-- /.SIDEBAR MENU -->
+            </div>
+            <!-- /.SIDEBAR -->
+        </aside>
+
+        <!-- CONTENT WRAPPER -->
+        <div class="content-wrapper">
+            <!-- MAIN CONTENT SECTION -->
+            <section class="content">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Purchasing Manager Overview</h3>
+                    </div>
+                    <div class="card-body">
+
+                        <!-- BACK BUTTON (NAVIGATES TO DASHBOARD) -->
+                        <a href="@Url.Action("Index", "Dashboard")" class="btn btn-primary">Back</a>
+
+                        <!-- TABLE DISPLAYING PURCHASING MANAGERS -->
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Manager ID</th>
+                                    <th>Username</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var manager in Model)
+                                {
+                                    <tr>
+                                        <td>@manager.ManagerID</td>
+                                        <td>@manager.Username</td>
+                                        <td>
+                                            <a asp-action="Edit" asp-route-id="@manager.ManagerID" class="btn btn-warning btn-sm">Edit</a>
+                                            <a asp-action="Details" asp-route-id="@manager.ManagerID" class="btn btn-info btn-sm">Details</a>
+                                            <a asp-action="Delete" asp-route-id="@manager.ManagerID" class="btn btn-danger btn-sm">Delete</a>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </div>
+        <!-- /.CONTENT WRAPPER -->
+    </div>
+    <!-- ./WRAPPER -->
+    <!-- jQuery -->
+    <script src="~/plugins/jquery/jquery.min.js"></script>
+    <!-- Bootstrap 4 -->
+    <script src="~/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+</body>

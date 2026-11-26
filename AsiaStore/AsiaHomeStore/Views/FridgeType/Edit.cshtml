@@ -1,0 +1,55 @@
+﻿@model FridgeType
+
+<div class="card shadow border-0 mt-4">
+    <div class="card-header bg-secondary bg-gradient ml-0 py-3">
+        <div class="row">
+            <div class="col-12 text-center">
+                <h2 class="text-white py-2">Edit Fridge Type</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card-body p-4">
+    <form method="post" asp-action="Edit">
+        <input asp-for="FridgeTypeID" type="hidden" />
+
+        <!-- Display validation errors at the top of the form -->
+        <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+        <!-- Fridge Brand input field -->
+        <div class="form-floating mb-3">
+            <input asp-for="FridgeBrand" class="form-control border-0 shadow" />
+            <label asp-for="FridgeBrand" class="form-label"></label>
+            <span asp-validation-for="FridgeBrand" class="text-danger"></span>
+        </div>
+
+        <!-- Fridge Serial Number input field -->
+        <div class="form-floating mb-3">
+            <input asp-for="FridgeSerialNumber" class="form-control border-0 shadow" />
+            <label asp-for="FridgeSerialNumber" class="form-label"></label>
+            <span asp-validation-for="FridgeSerialNumber" class="text-danger"></span>
+        </div>
+
+        <!-- Fridge Status input field -->
+        <div class="form-floating mb-3">
+            <input asp-for="Status" class="form-control border-0 shadow" />
+            <label asp-for="Status" class="form-label"></label>
+            <span asp-validation-for="Status" class="text-danger"></span>
+        </div>
+
+        <!-- Buttons for submission and navigation -->
+        <div class="row">
+            <div class="col-6">
+                <a asp-controller="FridgeType" asp-action="Index" class="btn btn-outline-secondary border form-control">
+                    Back to list
+                </a>
+            </div>
+            <div class="col-6 text-end">
+                <button type="submit" class="btn btn-success form-control">
+                    Save Changes
+                </button>
+            </div>
+        </div>
+    </form>
+</div>

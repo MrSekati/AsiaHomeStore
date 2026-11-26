@@ -1,0 +1,56 @@
+﻿@model PurchaseRequest
+
+<!-- Card for the header section -->
+<div class="card shadow border-0 mt-4">
+    <div class="card-header bg-secondary bg-gradient py-3">
+        <div class="row">
+            <div class="col-12 text-center">
+                <h2 class="text-white py-2">Create PurchaseRequest</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Card body for the form -->
+<div class="card-body p-4">
+    <form method="post">
+        <!-- Display validation errors at the top of the form -->
+        <div asp-validation-summary="All" class="text-danger"></div>
+
+        <!-- PurchaseRequest Model input field -->
+        <div class="form-floating mb-3">
+            <input asp-for="DateCreated" class="form-control border-0 shadow" id="DateCreated" />
+            <label asp-for="DateCreated" class="form-label">DateCreated</label>
+            <span asp-validation-for="DateCreated" class="text-danger"></span>
+        </div>
+
+        <!-- PurchaseRequest Description input field -->
+        <div class="form-floating mb-3">
+            <textarea asp-for="Status" class="form-control border-0 shadow" id="Status"></textarea>
+            <label asp-for="Status" class="form-label">Status</label>
+            <span asp-validation-for="Status" class="text-danger"></span>
+        </div>
+
+        <!-- PurchaseRequest Capacity input field -->
+        <div class="form-floating mb-3">
+            <input asp-for="RequestedItems" class="form-control border-0 shadow" id="RequestedItems" />
+            <label asp-for="RequestedItems" class="form-label">Requested Items</label>
+            <span asp-validation-for="RequestedItems" class="text-danger"></span>
+        </div>
+
+
+        <!-- Buttons for submission and navigation -->
+        <div class="row">
+            <div class="col-6">
+                <a asp-controller="PurchaseRequest" asp-action="Index" class="btn btn-outline-secondary border form-control">
+                    Back to list
+                </a>
+            </div>
+            <div class="col-6 text-end">
+                <button type="submit" class="btn btn-success form-control">
+                    Create
+                </button>
+            </div>
+        </div>
+    </form>
+</div>

@@ -1,0 +1,61 @@
+﻿
+@model List<Fridge>
+
+<div class="w-100 card border-0 p-4">
+    <div class="card-header bg-success bg-gradient ml-0 py-3">
+        <div class="row">
+            <div class="col-12 text-center">
+                <h2 class="text-white py-2">Fridge List</h2>
+            </div>
+        </div>
+    </div>
+    <div class="card-body border p-4">
+        <div class="mb-3">
+            <a asp-action="Create" class="btn btn-primary">
+                <i class="bi bi-plus-circle"></i> Create New Fridge
+            </a>
+        </div>
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Brand</th>
+                    <th>Model</th>
+                    <th>Capacity (Liters)</th>
+                    <th>Color</th>
+                    <th>Price</th>
+                    <th>Date of Manufacture</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var obj in Model)
+                {
+                    <tr>
+                        <td>@obj.Brand</td>
+                        <td>@obj.Model</td>
+                        <td>@obj.CapacityLiters</td>
+                        <td>@obj.Color</td>
+                        <td>@obj.Price</td>
+                        <td>@obj.DateOfManufacture.ToString("yyyy-MM-dd")</td>
+                        <td>
+                            <a asp-action="Edit" asp-route-id="@obj.FridgeID" class="btn btn-warning btn-sm">
+                                <i class="bi bi-pencil-fill"></i> Edit
+                            </a>
+                            <a asp-action="Delete" asp-route-id="@obj.FridgeID" class="btn btn-danger btn-sm">
+                                <i class="bi bi-trash-fill"></i> Delete
+                            </a>
+                            <a asp-action="Details" asp-route-id="@obj.FridgeID" class="btn btn-danger btn-sm">
+                                <i class="bi bi-trash-fill"></i> Details
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section Scripts {
+    @* Include any validation scripts if needed *@
+    <partial name="_ValidationScriptsPartial" />
+}

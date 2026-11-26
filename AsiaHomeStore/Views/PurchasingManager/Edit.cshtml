@@ -1,0 +1,49 @@
+﻿@model PurchasingManager
+
+<!-- Card for the header section -->
+<div class="card shadow border-0 my-4">
+    <div class="card-header bg-secondary bg-gradient mt-0 py-3">
+        <div class="row">
+            <div class="col-12 text-center">
+                <h2 class="text-white py-2">Edit PurchasingManager</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="card-body p-4">
+        <form method="post" asp-action="Edit">
+            <input asp-for="ManagerID" type="hidden" />
+
+            <!-- Display validation errors at the top of the form -->
+            <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+
+
+            <!-- PurchasingManager Description input field -->
+            <div class="form-floating mb-3">
+                <textarea asp-for="Username" class="form-control border-0 shadow" id="Username"></textarea>
+                <label asp-for="Username" class="form-label">Username</label>
+                <span asp-validation-for="Username" class="text-danger"></span>
+            </div>
+
+            <!-- PurchasingManager Capacity input field -->
+            <div class="form-floating mb-3">
+                <input asp-for="Password" class="form-control border-0 shadow" id="Password" />
+                <label asp-for="Password" class="form-label">Password</label>
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
+            <div class="row">
+                <div class="col-6">
+                    <a asp-controller="PurchasingManager" asp-action="Index" class="btn btn-outline-secondary border form-control">
+                        Back to list
+                    </a>
+                </div>
+                <div class="col-6 text-end">
+                    <button type="submit" class="btn btn-success form-control">
+                        Save Changes
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

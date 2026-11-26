@@ -1,0 +1,56 @@
+﻿@model ContactUs 
+
+
+
+
+<body>
+    <div class="container">
+        <h2 class="mt-5 text-center text-primary  ">Contact Us</h2>
+        <div class="row mt-4">
+            <!-- Left Column: Contact Information -->
+            <div class="col-md-6">
+                <h4><i class="fas fa-map-marker-alt"></i> Our Address</h4>
+                <p>123 Main Street<br>City, State, 12345</p>
+                <h4><i class="fas fa-phone-alt"></i> Phone Number</h4>
+                <p>+1 (555) 123-4567</p>
+                <h4><i class="fas fa-envelope"></i> Email Address</h4>
+                <p>info@yourcompany.com</p>
+            </div>
+            <!-- Right Column: Contact Form -->
+
+            <div class="col-md-6">
+                <h4><i class="fas fa-paper-plane"></i> Get In Touch</h4>
+                <form action="/submit" method="POST">
+                    <div class="form-floating mb-3">
+                        <textarea asp-for="FirstName" class="form-control border-0 shadow" id="FirstName"></textarea>
+                        <label asp-for="FirstName" class="form-label">First Name</label>
+                        <span asp-validation-for="FirstName" class="text-danger"></span>
+                    </div>
+                    <div class="form-floating mb-3">
+                        <textarea asp-for="Email" class="form-control border-0 shadow" id="Email"></textarea>
+                        <label asp-for="Email" class="form-label">Email </label>
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+                    <div class="form-floating mb-3">
+                        <textarea asp-for="Message" class="form-control border-0 shadow" id="Message"></textarea>
+                        <label asp-for="Message" class="form-label">Message </label>
+                        <span asp-validation-for="Message" class="text-danger"></span>
+                    </div>
+                    <div class="row">
+                        <div class="col-6">
+                            <a asp-controller="Home" asp-action="Index" class="btn btn-danger form-control">
+                                Back to list
+                            </a>
+                        </div>
+                        <div class="col-6 text-end">
+                            <button asp-controller="ContactUs" asp-action="Create" type="submit" class="btn btn-success form-control">
+                                Create
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+

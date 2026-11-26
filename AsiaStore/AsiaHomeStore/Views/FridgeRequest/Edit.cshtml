@@ -1,0 +1,59 @@
+﻿@model Asia.Models.FridgeRequest
+
+<!-- Card for the header section -->
+<div class="card shadow border-0 my-4">
+    <div class="card-header bg-secondary bg-gradient mt-0 py-3">
+        <div class="row">
+            <div class="col-12 text-center">
+                <h2 class="text-white py-2">Edit Fridge Request</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="card-body p-4">
+        <form method="post" asp-action="Edit">
+            <input asp-for="RequestID" type="hidden" />
+
+            <!-- Fridge Type ID input field -->
+            <div class="form-floating mb-3">
+                <textarea asp-for="FridgeTypeID" class="form-control border-0 shadow" id="FridgeTypeID"></textarea>
+                <label asp-for="FridgeTypeID" class="form-label">Fridge Type ID</label>
+                <span asp-validation-for="FridgeTypeID" class="text-danger"></span>
+            </div>
+
+            <!-- Request Date input field -->
+            <div class="form-floating mb-3">
+                <input asp-for="RequestDate" type="date" class="form-control border-0 shadow" id="RequestDate" />
+                <label asp-for="RequestDate" class="form-label">Request Date</label>
+                <span asp-validation-for="RequestDate" class="text-danger"></span>
+            </div>
+
+            <!-- Request Status input field -->
+            <div class="form-floating mb-3">
+                <input asp-for="RequestStatus" class="form-control border-0 shadow" id="RequestStatus" />
+                <label asp-for="RequestStatus" class="form-label">Request Status</label>
+                <span asp-validation-for="RequestStatus" class="text-danger"></span>
+            </div>
+
+            <!-- Notes input field -->
+            <div class="form-floating mb-3">
+                <textarea asp-for="Notes" class="form-control border-0 shadow" id="Notes"></textarea>
+                <label asp-for="Notes" class="form-label">Notes</label>
+                <span asp-validation-for="Notes" class="text-danger"></span>
+            </div>
+
+            <div class="row">
+                <div class="col-6">
+                    <a asp-controller="FridgeRequest" asp-action="Index" class="btn btn-outline-secondary border form-control">
+                        Back to list
+                    </a>
+                </div>
+                <div class="col-6 text-end">
+                    <button type="submit" class="btn btn-success form-control">
+                        Save Changes
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

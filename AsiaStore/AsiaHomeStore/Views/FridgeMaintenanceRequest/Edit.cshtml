@@ -1,0 +1,76 @@
+﻿@model FridgeMaintenanceRequest
+
+<!-- Card for the header section -->
+<div class="card shadow border-0 my-4">
+    <div class="card-header bg-secondary bg-gradient mt-0 py-3">
+        <div class="row">
+            <div class="col-12 text-center">
+                <h2 class="text-white py-2">Edit Fridge Maintenance Request</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="card-body p-4">
+        <form method="post" asp-action="Edit">
+            <input asp-for="RequestID" type="hidden" />
+
+            <!-- Display validation errors at the top of the form -->
+            <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+            <!-- Technician ID input field -->
+            <div class="form-floating mb-3">
+                <input asp-for="TechnicianID" class="form-control border-0 shadow" id="TechnicianID" placeholder="Enter Technician ID" />
+                <label asp-for="TechnicianID" class="form-label">Technician ID</label>
+                <span asp-validation-for="TechnicianID" class="text-danger"></span>
+            </div>
+
+            <!-- Request Date input field -->
+            <div class="form-floating mb-3">
+                <textarea asp-for="RequestDate" class="form-control border-0 shadow" id="RequestDate" rows="3" placeholder="Enter the request date details"></textarea>
+                <label asp-for="RequestDate" class="form-label">Request Date</label>
+                <span asp-validation-for="RequestDate" class="text-danger"></span>
+            </div>
+
+            <!-- Scheduled Date input field -->
+            <div class="form-floating mb-3">
+                <input asp-for="ScheduledDate" class="form-control border-0 shadow" id="ScheduledDate" placeholder="Enter the scheduled date" />
+                <label asp-for="ScheduledDate" class="form-label">Scheduled Date</label>
+                <span asp-validation-for="ScheduledDate" class="text-danger"></span>
+            </div>
+
+            <!-- Description input field -->
+            <div class="form-floating mb-3">
+                <input asp-for="Description" class="form-control border-0 shadow" id="Description" placeholder="Enter a brief description" />
+                <label asp-for="Description" class="form-label">Description</label>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+
+            <!-- Status input field -->
+            <div class="form-floating mb-3">
+                <input asp-for="Status" class="form-control border-0 shadow" id="Status" placeholder="Enter the current status" />
+                <label asp-for="Status" class="form-label">Status</label>
+                <span asp-validation-for="Status" class="text-danger"></span>
+            </div>
+
+            <!-- Technician input field -->
+            <div class="form-floating mb-3">
+                <input asp-for="Technician" class="form-control border-0 shadow" id="Technician" placeholder="Enter the technician's name" />
+                <label asp-for="Technician" class="form-label">Technician</label>
+                <span asp-validation-for="Technician" class="text-danger"></span>
+            </div>
+
+            <div class="row">
+                <div class="col-6">
+                    <a asp-controller="FridgeMaintenanceRequest" asp-action="Index" class="btn btn-outline-secondary border form-control">
+                        Back to List
+                    </a>
+                </div>
+                <div class="col-6 text-end">
+                    <button type="submit" class="btn btn-success form-control">
+                        Save Changes
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

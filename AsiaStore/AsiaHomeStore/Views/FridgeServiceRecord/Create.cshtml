@@ -1,0 +1,76 @@
+﻿@model FridgeServiceRecord
+
+<!-- Card for the header section -->
+<div class="card shadow border-0 mt-4">
+    <div class="card-header bg-secondary bg-gradient py-3">
+        <div class="row">
+            <div class="col-12 text-center">
+                <h2 class="text-white py-2">Create Fridge Service Record</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Card body for the form -->
+<div class="card-body p-4">
+    <form method="post">
+        <!-- Display validation errors at the top of the form -->
+        <div asp-validation-summary="All" class="text-danger"></div>
+
+        <!-- FridgeServiceRecord FridgeID input field -->
+        <div class="form-floating mb-3">
+            <input asp-for="FridgeID" class="form-control border-0 shadow" id="FridgeID" />
+            <label asp-for="FridgeID" class="form-label">Fridge ID</label>
+            <span asp-validation-for="FridgeID" class="text-danger"></span>
+        </div>
+
+        <!-- FridgeServiceRecord TechnicianID input field -->
+        <div class="form-floating mb-3">
+            <textarea asp-for="TechnicianID" class="form-control border-0 shadow" id="TechnicianID"></textarea>
+            <label asp-for="TechnicianID" class="form-label">Technician ID</label>
+            <span asp-validation-for="TechnicianID" class="text-danger"></span>
+        </div>
+
+        <!-- FridgeServiceRecord ServiceDate input field -->
+        <div class="form-floating mb-3">
+            <input asp-for="ServiceDate" class="form-control border-0 shadow" id="ServiceDate" type="date" />
+            <label asp-for="ServiceDate" class="form-label">Service Date</label>
+            <span asp-validation-for="ServiceDate" class="text-danger"></span>
+        </div>
+
+        <!-- FridgeServiceRecord ServiceType input field -->
+        <div class="form-floating mb-3">
+            <input asp-for="ServiceType" class="form-control border-0 shadow" id="ServiceType" />
+            <label asp-for="ServiceType" class="form-label">Service Type</label>
+            <span asp-validation-for="ServiceType" class="text-danger"></span>
+        </div>
+
+        <!-- FridgeServiceRecord ServiceDescription input field -->
+        <div class="form-floating mb-3">
+            <input asp-for="ServiceDescription" class="form-control border-0 shadow" id="ServiceDescription" />
+            <label asp-for="ServiceDescription" class="form-label">Service Description</label>
+            <span asp-validation-for="ServiceDescription" class="text-danger"></span>
+        </div>
+
+        <!-- FridgeServiceRecord Status input field -->
+        <div class="form-floating mb-3">
+            <input asp-for="Status" class="form-control border-0 shadow" id="Status" />
+            <label asp-for="Status" class="form-label">Status</label>
+            <span asp-validation-for="Status" class="text-danger"></span>
+        </div>
+
+        <!-- Buttons for submission and navigation -->
+        <div class="row">
+            <div class="col-6">
+                <a asp-controller="FridgeServiceRecord" asp-action="Index" class="btn btn-outline-secondary border form-control">
+                    Back to list
+                </a>
+            </div>
+            <div class="col-6 text-end">
+                <button type="submit" class="btn btn-success form-control">
+                    Create
+                </button>
+            </div>
+        </div>
+    </form>
+</div>

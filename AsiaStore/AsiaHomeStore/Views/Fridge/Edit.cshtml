@@ -1,0 +1,76 @@
+﻿
+@model Fridge
+
+<div class="w-100 card border-0 p-4">
+    <div class="card-header bg-success bg-gradient ml-0 py-3">
+        <div class="row">
+            <div class="col-12 text-center">
+                <h2 class="text-white py-2">Update Fridge</h2>
+            </div>
+        </div>
+    </div>
+    <div class="card-body border p-4">
+        <form method="post" class="row" enctype="multipart/form-data">
+            <input asp-for="FridgeID" hidden />
+            <div class="col-10">
+                <div class="p-3">
+                    <div class="form-floating py-1 col-12">
+                        <input asp-for="Brand" class="form-control border shadow" />
+                        <label asp-for="Brand" class="ms-2"></label>
+                        <span asp-validation-for="Brand" class="text-danger"></span>
+                    </div>
+                    <div class="form-floating py-1 col-12">
+                        <input asp-for="Model" class="form-control border shadow" />
+                        <label asp-for="Model" class="ms-2"></label>
+                        <span asp-validation-for="Model" class="text-danger"></span>
+                    </div>
+                    <div class="form-floating py-1 col-12">
+                        <input asp-for="CapacityLiters" class="form-control border shadow" />
+                        <label asp-for="CapacityLiters" class="ms-2"></label>
+                        <span asp-validation-for="CapacityLiters" class="text-danger"></span>
+                    </div>
+                    <div class="form-floating py-1 col-12">
+                        <input asp-for="Color" class="form-control border shadow" />
+                        <label asp-for="Color" class="ms-2"></label>
+                        <span asp-validation-for="Color" class="text-danger"></span>
+                    </div>
+                    <div class="form-floating py-1 col-12">
+                        <input asp-for="Price" class="form-control border shadow" />
+                        <label asp-for="Price" class="ms-2"></label>
+                        <span asp-validation-for="Price" class="text-danger"></span>
+                    </div>
+                    <div class="form-floating py-1 col-12">
+                        <input asp-for="DateOfManufacture" class="form-control border shadow" type="date" />
+                        <label asp-for="DateOfManufacture" class="ms-2"></label>
+                        <span asp-validation-for="DateOfManufacture" class="text-danger"></span>
+                    </div>
+                    <div class="form-floating py-1 col-12">
+                        <label>Upload Image (Leave blank to keep current image)</label>
+                        <input type="file" name="imageFile" class="form-control border shadow" />
+                        @* <span asp-validation-for="ImageUrl" class="text-danger"></span> *@
+                    </div>
+                    <div class="row pt-2">
+                        <div class="col-6 col-md-3">
+                            <button type="submit" class="btn btn-success w-100">
+                                <i class="bi bi-check-circle"></i> Update
+                            </button>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <a asp-controller="Fridge" asp-action="Index" class="btn btn-secondary w-100">
+                                <i class="bi bi-x-circle"></i> Cancel
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-2">
+                @* <img src="@obj.ImageUrl" width="100%" *@
+                     style="border-radius:5px; border:1px solid #bbb9b9" />
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

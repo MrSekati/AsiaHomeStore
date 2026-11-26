@@ -1,0 +1,43 @@
+﻿@model RFQItem
+
+<!-- Card for the header section -->
+<div class="card shadow border-0 mt-4">
+    <div class="card-header bg-secondary bg-gradient py-3">
+        <div class="row">
+            <div class="col-12 text-center">
+                <h2 class="text-white py-2">Create RFQItem</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Card body for the form -->
+<div class="card-body p-4">
+    <form method="post">
+        <!-- Display validation errors at the top of the form -->
+        <div asp-validation-summary="All" class="text-danger"></div>
+
+        <!-- RFQItem Model input field -->
+        <div class="form-floating mb-3">
+            <input asp-for="Quantity" class="form-control border-0 shadow" id="Quantity" />
+            <label asp-for="Quantity" class="form-label">Quantity </label>
+            <span asp-validation-for="Quantity" class="text-danger"></span>
+        </div>
+
+      
+
+        <!-- Buttons for submission and navigation -->
+        <div class="row">
+            <div class="col-6">
+                <a asp-controller="RFQItem" asp-action="Index" class="btn btn-outline-secondary border form-control">
+                    Back to list
+                </a>
+            </div>
+            <div class="col-6 text-end">
+                <button type="submit" class="btn btn-success form-control">
+                    Create
+                </button>
+            </div>
+        </div>
+    </form>
+</div>

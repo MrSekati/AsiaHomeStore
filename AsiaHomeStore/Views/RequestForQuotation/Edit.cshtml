@@ -1,0 +1,64 @@
+﻿@model RequestForQuotation
+
+<!-- Card for the header section -->
+<div class="card shadow border-0 my-4">
+    <div class="card-header bg-secondary bg-gradient mt-0 py-3">
+        <div class="row">
+            <div class="col-12 text-center">
+                <h2 class="text-white py-2">Edit Request For Quotation</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="card-body p-4">
+        <form method="post">
+            <!-- Display validation errors at the top of the form -->
+            <div asp-validation-summary="All" class="text-danger"></div>
+
+            <!-- Hidden field for RFQ ID (required for the edit form to map the entity) -->
+            <input asp-for="RFQID" type="hidden" />
+
+            <!-- Manager ID (Purchasing Manager) input field -->
+            <div class="form-floating mb-3">
+                <input asp-for="ManagerID" class="form-control border-0 shadow" id="ManagerID" readonly />
+                <label asp-for="ManagerID" class="form-label">Manager ID</label>
+                <span asp-validation-for="ManagerID" class="text-danger"></span>
+            </div>
+
+            <!-- Date Sent input field -->
+            <div class="form-floating mb-3">
+                <input asp-for="DateSent" class="form-control border-0 shadow" id="DateSent" />
+                <label asp-for="DateSent" class="form-label">Date Sent</label>
+                <span asp-validation-for="DateSent" class="text-danger"></span>
+            </div>
+
+            <!-- Deadline input field -->
+            <div class="form-floating mb-3">
+                <input asp-for="Deadline" class="form-control border-0 shadow" id="Deadline" />
+                <label asp-for="Deadline" class="form-label">Deadline</label>
+                <span asp-validation-for="Deadline" class="text-danger"></span>
+            </div>
+
+            <!-- Description input field -->
+            <div class="form-floating mb-3">
+                <textarea asp-for="Description" class="form-control border-0 shadow" id="Description" style="height: 100px;"></textarea>
+                <label asp-for="Description" class="form-label">Description</label>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+
+            <!-- Buttons for submission and navigation -->
+            <div class="row">
+                <div class="col-6">
+                    <a asp-controller="RequestForQuotation" asp-action="Index" class="btn btn-outline-secondary border form-control">
+                        Back to list
+                    </a>
+                </div>
+                <div class="col-6 text-end">
+                    <button type="submit" class="btn btn-success form-control">
+                        Update
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

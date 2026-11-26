@@ -1,0 +1,63 @@
+﻿@model List<Fridge>
+
+@{
+    ViewData["Title"] = "Fridge Details";
+}
+<div class="w-100 card border-0 p-4">
+    <div class="card-header bg-success bg-gradient ml-0 py-3">
+        <div class="row">
+            <div class="col-12 text-center">
+                <h2 class="text-white py-2">Fridge Details</h2>
+            </div>
+        </div>
+    </div>
+    <div class="card-body border p-4">
+        <div class="p-4 mt-0 mt-lg-4">
+            <h1>Friedg Details</h1>
+
+            <div class="row" style="border: 1px solid #aaa;">
+                <div class="col-12 p-4 mt-2">
+                    <h4>Customer Information</h4>
+                    <hr />
+                    <dl class="row">
+                        @foreach (var obj in Model)
+                        {
+                            <dt class="col-sm-2">FridgeID</dt>
+                            <dd class="col-sm-10">@obj.FridgeID</dd>
+
+                            <dt class="col-sm-2">Brand</dt>
+                            <dd class="col-sm-10">@obj.Brand</dd>
+
+                            <dt class="col-sm-2">Model</dt>
+                            <dd class="col-sm-10">@obj.Model</dd>
+
+                            <dt class="col-sm-2">Capacity Liters</dt>
+                            <dd class="col-sm-10">@obj.CapacityLiters</dd>
+
+                            <dt class="col-sm-2">Color</dt>
+                            <dd class="col-sm-10">@obj.Color</dd>
+
+                            <dt class="col-sm-2">Price</dt>
+                            <dd class="col-sm-10">@obj.Price</dd>
+
+                            <dt class="col-sm-2">Date of manufacture</dt>
+                            <dd class="col-sm-10">@obj.DateOfManufacture</dd>
+
+                            <hr />
+                        }
+                    </dl>
+
+                    <div class="text-center">
+                        <a asp-controller="FridgeMaintenanceRequest" asp-action="Index" class="btn btn-secondary mx-2">Request Maintenance</a>
+                        <a asp-controller="FridgeRequest" asp-action="Index" class="btn btn-secondary mx-2">Request Fridge</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="text-end mt-3">
+        <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+    </div>
+</div>
+

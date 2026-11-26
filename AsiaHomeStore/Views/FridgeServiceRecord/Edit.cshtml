@@ -1,0 +1,96 @@
+﻿@model FridgeServiceRecord
+
+<!-- Card for the header section -->
+<div class="card shadow border-0 my-4">
+    <div class="card-header bg-secondary bg-gradient mt-0 py-3">
+        <div class="row">
+            <div class="col-12 text-center">
+                <h2 class="text-white py-2">Edit Fridge Service Record</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="card-body p-4">
+        <form method="post" asp-action="Edit">
+            <input asp-for="ServiceRecordID" type="hidden" />
+
+            <!-- Display validation errors at the top of the form -->
+            <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+            <!-- FridgeServiceRecord Model input field -->
+            <div class="form-floating mb-3">
+                <input asp-for="FridgeID" class="form-control border-0 shadow" id="FridgeID" placeholder=" " />
+                <label asp-for="FridgeID" class="form-label">Fridge ID</label>
+                <span asp-validation-for="FridgeID" class="text-danger"></span>
+            </div>
+
+            <!-- Technician ID input field -->
+            <div class="form-floating mb-3">
+                <input asp-for="TechnicianID" class="form-control border-0 shadow" id="TechnicianID" placeholder=" " />
+                <label asp-for="TechnicianID" class="form-label">Technician ID</label>
+                <span asp-validation-for="TechnicianID" class="text-danger"></span>
+            </div>
+
+            <!-- Service Date input field -->
+            <div class="form-floating mb-3">
+                <input asp-for="ServiceDate" class="form-control border-0 shadow" id="ServiceDate" placeholder=" " type="date" />
+                <label asp-for="ServiceDate" class="form-label">Service Date</label>
+                <span asp-validation-for="ServiceDate" class="text-danger"></span>
+            </div>
+
+            <!-- Service Type input field -->
+            <div class="form-floating mb-3">
+                <input asp-for="ServiceType" class="form-control border-0 shadow" id="ServiceType" placeholder=" " />
+                <label asp-for="ServiceType" class="form-label">Service Type</label>
+                <span asp-validation-for="ServiceType" class="text-danger"></span>
+            </div>
+
+            <!-- Service Description input field -->
+            <div class="form-floating mb-3">
+                <textarea asp-for="ServiceDescription" class="form-control border-0 shadow" id="ServiceDescription" placeholder=" "></textarea>
+                <label asp-for="ServiceDescription" class="form-label">Service Description</label>
+                <span asp-validation-for="ServiceDescription" class="text-danger"></span>
+            </div>
+
+            <!-- Status input field -->
+            <div class="form-floating mb-3">
+                <input asp-for="Status" class="form-control border-0 shadow" id="Status" placeholder=" " />
+                <label asp-for="Status" class="form-label">Status</label>
+                <span asp-validation-for="Status" class="text-danger"></span>
+            </div>
+
+            <!-- Fridge Image URL input field -->
+            <div class="form-floating mb-3">
+                <input asp-for="Fridge" class="form-control border-0 shadow" id="Fridge" placeholder=" " />
+                <label asp-for="Fridge" class="form-label">Fridge Image URL</label>
+                <span asp-validation-for="Fridge" class="text-danger"></span>
+            </div>
+
+            <!-- Technician Image URL input field -->
+            <div class="form-floating mb-3">
+                <input asp-for="Technician" class="form-control border-0 shadow" id="Technician" placeholder=" " />
+                <label asp-for="Technician" class="form-label">Technician Image URL</label>
+                <span asp-validation-for="Technician" class="text-danger"></span>
+            </div>
+
+            <div class="row">
+                <div class="col-6">
+                    <a asp-controller="FridgeServiceRecord" asp-action="Index" class="btn btn-outline-secondary border form-control">
+                        Back to List
+                    </a>
+                </div>
+                <div class="col-6 text-end">
+                    <button type="submit" class="btn btn-success form-control">
+                        Save Changes
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Add Bootstrap and jQuery scripts for enhanced interactivity -->
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+}

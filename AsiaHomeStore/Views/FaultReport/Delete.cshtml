@@ -1,0 +1,56 @@
+﻿@model FaultReport
+
+<div class="card shadow border-0 mt-4">
+    <div class="card-header bg-secondary bg-gradient py-3">
+        <div class="row">
+            <div class="col-12 text-center">
+                <h2 class="text-white py-2">Create Fault Report</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="card-body p-4">
+        <form method="post">
+            <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+            <div class="form-floating mb-3">
+                <input asp-for="FridgeID" class="form-control border-0 shadow" id="FridgeID" placeholder="Enter Fridge ID" />
+                <label asp-for="FridgeID" class="form-label">Fridge ID</label>
+                <span asp-validation-for="FridgeID" class="text-danger"></span>
+            </div>
+
+            <div class="form-floating mb-3">
+                <textarea asp-for="FaultDescription" class="form-control border-0 shadow" id="FaultDescription" placeholder="Describe the fault"></textarea>
+                <label asp-for="FaultDescription" class="form-label">Fault Description</label>
+                <span asp-validation-for="FaultDescription" class="text-danger"></span>
+            </div>
+
+            <div class="form-floating mb-3">
+                <input asp-for="DateReported" type="date" class="form-control border-0 shadow" id="DateReported" />
+                <label asp-for="DateReported" class="form-label">Date Reported</label>
+                <span asp-validation-for="DateReported" class="text-danger"></span>
+            </div>
+
+            <div class="form-floating mb-3">
+                <input asp-for="FaultTechnicianID" class="form-control border-0 shadow" id="FaultTechnicianID" placeholder="Enter Technician ID" />
+                <label asp-for="FaultTechnicianID" class="form-label">Fault Technician ID</label>
+                <span asp-validation-for="FaultTechnicianID" class="text-danger"></span>
+            </div>
+
+            <div class="form-floating mb-3">
+                <input asp-for="FaultStatusID" class="form-control border-0 shadow" id="FaultStatusID" placeholder="Enter Fault Status ID" />
+                <label asp-for="FaultStatusID" class="form-label">Fault Status ID</label>
+                <span asp-validation-for="FaultStatusID" class="text-danger"></span>
+            </div>
+
+            <div class="row">
+                <div class="col-6">
+                    <a asp-controller="FaultReport" asp-action="Index" class="btn btn-outline-secondary border form-control">Back to list</a>
+                </div>
+                <div class="col-6 text-end">
+                    <button type="submit" class="btn btn-success form-control">Create</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
